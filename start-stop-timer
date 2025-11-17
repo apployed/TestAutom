@@ -1,0 +1,50 @@
+import React, { useState, useEffect } from "react";
+
+function TimerModule() {
+  const [seconds, setSeconds] = useState(0);
+  const [running, setRunning] = useState(false);
+
+  useEffect(() => {
+    let interval;
+    if (running) {
+      interval = setInterval(() => {
+        setSeconds((oldValue) => oldValue + 1);
+      }, 1000);
+    }
+    if (!running) {
+      clearInterval(interval);
+    }
+    return () => clearInterval(interval);
+  }, [running]);
+
+  function startTimer() {
+    setRunning(true);
+  }
+
+  function stopTimer() {
+    setRunning(false);
+  }
+
+  function resetTimer() {
+    setSeconds(0);
+  }
+
+  return (
+    <div style={{ border: "1px solid gray", padding: "20px", margin: "20px" }}>
+      <h2>Time Tracking Module</h2>
+      <p>Seconds Tracked: {seconds}</p>
+
+      {!running && (
+        <button onClick={startTimer}>Start</button>
+      )}
+
+      {running && (
+        <button onClick={stopTimer}>Stop</button>
+      )}
+
+      <button onClick={resetTimer}>Reset</button>
+    </div>
+  );
+}
+
+export default TimerModule;
